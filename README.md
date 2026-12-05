@@ -10,7 +10,9 @@ and ships an interactive dashboard.
 The same problem appears wherever sensors watch expensive equipment: **predictive maintenance** in
 energy, oil & gas and aviation, and **time-series anomaly detection** in general.
 
-![Dashboard](reports/figures/dashboard.jpg)
+**▶ Live dashboard: https://satellite-telemetry-anomaly-detection-gpwff7g4zvgir9jtaacwbr.streamlit.app/**
+
+[![Dashboard](reports/figures/dashboard.jpg)](https://satellite-telemetry-anomaly-detection-gpwff7g4zvgir9jtaacwbr.streamlit.app/)
 
 ## Results at a glance
 
@@ -120,7 +122,7 @@ anomalies each, too few to judge on their own.
 
 ## Dashboard
 
-`streamlit run app/streamlit_app.py`
+[Live on Streamlit Cloud](https://satellite-telemetry-anomaly-detection-gpwff7g4zvgir9jtaacwbr.streamlit.app/) · locally: `streamlit run app/streamlit_app.py`
 
 - **Channel monitor:** the signal of a channel, each test segment coloured as caught / missed / false alarm / normal.
 - **Segment inspector:** a segment's signal, every model's verdict, and the SHAP reasons.
