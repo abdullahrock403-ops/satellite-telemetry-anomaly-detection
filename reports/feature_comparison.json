@@ -1,0 +1,405 @@
+{
+  "protocol": "RandomForest(500 trees, seed 2137), RepeatedStratifiedKFold(5x3) on the official train split only; test split untouched",
+  "n_train_segments": 1594,
+  "feature_set_cv": {
+    "Length only (shortcut baseline)": {
+      "roc_auc_mean": 0.6601435775703377,
+      "roc_auc_std": 0.03702189518356411,
+      "pr_auc_mean": 0.3615475668213153,
+      "pr_auc_std": 0.04364688125408163
+    },
+    "Provided (authors, 18)": {
+      "roc_auc_mean": 0.9857583762861091,
+      "roc_auc_std": 0.006147696561544636,
+      "pr_auc_mean": 0.9607195559622369,
+      "pr_auc_std": 0.013802584647463284
+    },
+    "Own, all (39)": {
+      "roc_auc_mean": 0.9920681514075446,
+      "roc_auc_std": 0.005203138625621663,
+      "pr_auc_mean": 0.9799488936236737,
+      "pr_auc_std": 0.010093169952639345
+    },
+    "Own, no timing (35)": {
+      "roc_auc_mean": 0.9920891818139531,
+      "roc_auc_std": 0.004295957577327596,
+      "pr_auc_mean": 0.9786312110520888,
+      "pr_auc_std": 0.01004196060116566
+    },
+    "Own, no timing, no length proxies (30)": {
+      "roc_auc_mean": 0.99076738498751,
+      "roc_auc_std": 0.005398239861816403,
+      "pr_auc_mean": 0.976472383497105,
+      "pr_auc_std": 0.010421482292959949
+    },
+    "Own + provided (50)": {
+      "roc_auc_mean": 0.9929451482415094,
+      "roc_auc_std": 0.003966125308687779,
+      "pr_auc_mean": 0.9808450171560293,
+      "pr_auc_std": 0.01013392154724486
+    }
+  },
+  "paired_fold_comparisons": [
+    {
+      "a": "Own, all (39)",
+      "b": "Provided (authors, 18)",
+      "mean_pr_auc_gain": 0.01923133333333332,
+      "folds_a_better": 15,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Own, no timing (35)",
+      "b": "Provided (authors, 18)",
+      "mean_pr_auc_gain": 0.017913333333333323,
+      "folds_a_better": 15,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Own, no timing, no length proxies (30)",
+      "b": "Provided (authors, 18)",
+      "mean_pr_auc_gain": 0.015753999999999994,
+      "folds_a_better": 15,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Own, all (39)",
+      "b": "Own, no timing (35)",
+      "mean_pr_auc_gain": 0.001317999999999997,
+      "folds_a_better": 11,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Own, no timing (35)",
+      "b": "Own, no timing, no length proxies (30)",
+      "mean_pr_auc_gain": 0.0021593333333333278,
+      "folds_a_better": 13,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Own + provided (50)",
+      "b": "Own, all (39)",
+      "mean_pr_auc_gain": 0.0008940000000000096,
+      "folds_a_better": 9,
+      "folds_tied": 0,
+      "n_folds": 15
+    }
+  ],
+  "chosen_feature_set": "Own, no timing (35)",
+  "why_chosen": "Same accuracy as 'own, all' but without length/timing features, so the model cannot exploit how segments were cut. The stricter set (also without features correlated with length) loses only ~0.002 PR-AUC and still beats the provided features in every fold, so the gain does not come from segment length.",
+  "group_ablation_pr_auc": [
+    {
+      "group_removed": "zeros_flat",
+      "n_features": 4,
+      "pr_auc": 0.9748,
+      "change": -0.0052
+    },
+    {
+      "group_removed": "peaks",
+      "n_features": 2,
+      "pr_auc": 0.9765,
+      "change": -0.0034
+    },
+    {
+      "group_removed": "stats_raw",
+      "n_features": 9,
+      "pr_auc": 0.9783,
+      "change": -0.0016
+    },
+    {
+      "group_removed": "timing",
+      "n_features": 4,
+      "pr_auc": 0.9786,
+      "change": -0.0013
+    },
+    {
+      "group_removed": "shape",
+      "n_features": 6,
+      "pr_auc": 0.9796,
+      "change": -0.0004
+    },
+    {
+      "group_removed": "channel amplitude",
+      "n_features": 3,
+      "pr_auc": 0.9801,
+      "change": 0.0001
+    },
+    {
+      "group_removed": "jumps",
+      "n_features": 7,
+      "pr_auc": 0.9805,
+      "change": 0.0006
+    },
+    {
+      "group_removed": "frequency",
+      "n_features": 4,
+      "pr_auc": 0.9816,
+      "change": 0.0017
+    }
+  ],
+  "univariate_train": [
+    {
+      "feature": "max_abs_diff2",
+      "group": "jumps",
+      "auc": 0.9505,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.0095
+    },
+    {
+      "feature": "spectral_centroid",
+      "group": "frequency",
+      "auc": 0.9452,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.4525
+    },
+    {
+      "feature": "max_jump",
+      "group": "jumps",
+      "auc": 0.928,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.3456
+    },
+    {
+      "feature": "n_jumps_25pct",
+      "group": "jumps",
+      "auc": 0.8568,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.0695
+    },
+    {
+      "feature": "n_peaks",
+      "group": "peaks",
+      "auc": 0.8358,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.3926
+    },
+    {
+      "feature": "spectral_entropy",
+      "group": "frequency",
+      "auc": 0.8216,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.0206
+    },
+    {
+      "feature": "high_freq_ratio",
+      "group": "frequency",
+      "auc": 0.8077,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.3717
+    },
+    {
+      "feature": "max_interior_zero_run_frac",
+      "group": "zeros_flat",
+      "auc": 0.8074,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.3378
+    },
+    {
+      "feature": "n_interior_zero_runs",
+      "group": "zeros_flat",
+      "auc": 0.7906,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.3671
+    },
+    {
+      "feature": "direction_changes",
+      "group": "shape",
+      "auc": 0.7869,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.5577
+    },
+    {
+      "feature": "roughness",
+      "group": "shape",
+      "auc": 0.7864,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.5396
+    },
+    {
+      "feature": "n_peaks_smooth",
+      "group": "peaks",
+      "auc": 0.7779,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.3343
+    },
+    {
+      "feature": "xn_std",
+      "group": "shape",
+      "auc": 0.7553,
+      "higher_means": "normal",
+      "spearman_with_len": -0.1955
+    },
+    {
+      "feature": "zero_frac",
+      "group": "zeros_flat",
+      "auc": 0.7183,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.2681
+    },
+    {
+      "feature": "kurtosis",
+      "group": "stats_raw",
+      "auc": 0.7156,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.1998
+    },
+    {
+      "feature": "longest_flat_run_frac",
+      "group": "zeros_flat",
+      "auc": 0.7141,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.3498
+    },
+    {
+      "feature": "len",
+      "group": "timing",
+      "auc": 0.6913,
+      "higher_means": "anomaly",
+      "spearman_with_len": 1.0
+    },
+    {
+      "feature": "max_rate_per_s",
+      "group": "jumps",
+      "auc": 0.6866,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.2106
+    },
+    {
+      "feature": "n_jumps_10pct",
+      "group": "jumps",
+      "auc": 0.6637,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.5165
+    },
+    {
+      "feature": "iqr",
+      "group": "stats_raw",
+      "auc": 0.6442,
+      "higher_means": "normal",
+      "spearman_with_len": -0.0017
+    },
+    {
+      "feature": "edge_level",
+      "group": "shape",
+      "auc": 0.6183,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.0142
+    },
+    {
+      "feature": "std",
+      "group": "stats_raw",
+      "auc": 0.6125,
+      "higher_means": "normal",
+      "spearman_with_len": 0.0157
+    },
+    {
+      "feature": "duration_s",
+      "group": "timing",
+      "auc": 0.6069,
+      "higher_means": "anomaly",
+      "spearman_with_len": 0.679
+    },
+    {
+      "feature": "mean_abs_diff",
+      "group": "jumps",
+      "auc": 0.6045,
+      "higher_means": "normal",
+      "spearman_with_len": -0.9541
+    },
+    {
+      "feature": "std_diff",
+      "group": "jumps",
+      "auc": 0.5937,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.8315
+    },
+    {
+      "feature": "mean",
+      "group": "stats_raw",
+      "auc": 0.5884,
+      "higher_means": "normal",
+      "spearman_with_len": 0.0023
+    },
+    {
+      "feature": "median",
+      "group": "stats_raw",
+      "auc": 0.5724,
+      "higher_means": "normal",
+      "spearman_with_len": -0.0593
+    },
+    {
+      "feature": "max",
+      "group": "stats_raw",
+      "auc": 0.5684,
+      "higher_means": "normal",
+      "spearman_with_len": 0.0322
+    },
+    {
+      "feature": "min",
+      "group": "stats_raw",
+      "auc": 0.5614,
+      "higher_means": "normal",
+      "spearman_with_len": -0.0263
+    },
+    {
+      "feature": "range",
+      "group": "stats_raw",
+      "auc": 0.5481,
+      "higher_means": "normal",
+      "spearman_with_len": 0.0746
+    },
+    {
+      "feature": "n_time_gaps",
+      "group": "timing",
+      "auc": 0.5389,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.0641
+    },
+    {
+      "feature": "max_gap_ratio",
+      "group": "timing",
+      "auc": 0.5336,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.1059
+    },
+    {
+      "feature": "peak_position",
+      "group": "shape",
+      "auc": 0.5298,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.0407
+    },
+    {
+      "feature": "skew",
+      "group": "stats_raw",
+      "auc": 0.5267,
+      "higher_means": "normal",
+      "spearman_with_len": 0.0994
+    },
+    {
+      "feature": "dominant_freq",
+      "group": "frequency",
+      "auc": 0.5143,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.1
+    },
+    {
+      "feature": "xn_mean",
+      "group": "shape",
+      "auc": 0.5067,
+      "higher_means": "anomaly",
+      "spearman_with_len": -0.1049
+    }
+  ],
+  "length_proxies_removed_in_strict_set": [
+    "roughness",
+    "direction_changes",
+    "mean_abs_diff",
+    "std_diff",
+    "n_jumps_10pct"
+  ]
+}

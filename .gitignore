@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.claude/
+
+# Raw data is downloaded from Zenodo and checksum-verified by `python -m src.data`
+data/raw/
+data/processed/
+
+# Models are rebuilt deterministically by `python -m src.pipeline` (seed 2137)
+models/*.joblib

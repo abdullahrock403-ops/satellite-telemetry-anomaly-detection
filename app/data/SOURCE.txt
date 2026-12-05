@@ -1,0 +1,1 @@
+Built by `python -m src.app_data` from data/raw (OPSSAT-AD, Zenodo record 15108715) and reports/. Paper baselines: arXiv:2407.04730 v1, Table 3

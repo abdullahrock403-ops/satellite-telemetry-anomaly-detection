@@ -1,0 +1,207 @@
+{
+  "protocol": "Each pipeline re-fitted inside RepeatedStratifiedKFold(5x3, seed 2137) on the official train split; test split untouched",
+  "features": "step-2 set 'Own, no timing'; unsupervised models drop raw-unit stats",
+  "cv": {
+    "Z-score": {
+      "labels_used": "none",
+      "roc_auc_mean": 0.8191269947308623,
+      "roc_auc_std": 0.02756730071281846,
+      "pr_auc_mean": 0.5082442203981629,
+      "pr_auc_std": 0.050324654676486204,
+      "fit_seconds_per_fold": 0.007168559999990975,
+      "pr_auc_folds": [
+        0.49973,
+        0.60587,
+        0.46896,
+        0.4941,
+        0.45518,
+        0.51762,
+        0.50785,
+        0.47289,
+        0.56132,
+        0.5054,
+        0.53065,
+        0.38261,
+        0.53575,
+        0.55339,
+        0.53236
+      ]
+    },
+    "IQR (robust z-score)": {
+      "labels_used": "none",
+      "roc_auc_mean": 0.8375504274493969,
+      "roc_auc_std": 0.03380278747478082,
+      "pr_auc_mean": 0.5782319807281017,
+      "pr_auc_std": 0.06118575296629917,
+      "fit_seconds_per_fold": 0.007880520000374721,
+      "pr_auc_folds": [
+        0.55706,
+        0.66629,
+        0.5339,
+        0.57087,
+        0.54669,
+        0.52592,
+        0.63971,
+        0.47235,
+        0.6391,
+        0.56592,
+        0.61964,
+        0.49695,
+        0.6946,
+        0.54561,
+        0.59888
+      ]
+    },
+    "Isolation Forest": {
+      "labels_used": "none",
+      "roc_auc_mean": 0.9058500480497066,
+      "roc_auc_std": 0.019002186574363217,
+      "pr_auc_mean": 0.7134198392060965,
+      "pr_auc_std": 0.04433429384397013,
+      "fit_seconds_per_fold": 0.8292589666668694,
+      "pr_auc_folds": [
+        0.65054,
+        0.7584,
+        0.68099,
+        0.74765,
+        0.72889,
+        0.6485,
+        0.78738,
+        0.71339,
+        0.7202,
+        0.70047,
+        0.75907,
+        0.62397,
+        0.74105,
+        0.71038,
+        0.7304
+      ]
+    },
+    "Autoencoder": {
+      "labels_used": "normal only",
+      "roc_auc_mean": 0.9633883071954804,
+      "roc_auc_std": 0.007938833872049878,
+      "pr_auc_mean": 0.9067295986201935,
+      "pr_auc_std": 0.021439479020867253,
+      "fit_seconds_per_fold": 8.899416353333557,
+      "pr_auc_folds": [
+        0.87956,
+        0.92393,
+        0.92848,
+        0.91062,
+        0.90769,
+        0.91459,
+        0.92853,
+        0.93964,
+        0.90012,
+        0.89502,
+        0.91868,
+        0.88484,
+        0.91407,
+        0.90204,
+        0.85314
+      ]
+    },
+    "Random Forest": {
+      "labels_used": "full",
+      "roc_auc_mean": 0.9920891818139531,
+      "roc_auc_std": 0.004295957577327596,
+      "pr_auc_mean": 0.9786312110520888,
+      "pr_auc_std": 0.01004196060116566,
+      "fit_seconds_per_fold": 0.8387476199995338,
+      "pr_auc_folds": [
+        0.9932,
+        0.95976,
+        0.97732,
+        0.97601,
+        0.99047,
+        0.97501,
+        0.98722,
+        0.98765,
+        0.97487,
+        0.96801,
+        0.97352,
+        0.96034,
+        0.98444,
+        0.98692,
+        0.98473
+      ]
+    },
+    "XGBoost": {
+      "labels_used": "full",
+      "roc_auc_mean": 0.9907969842994739,
+      "roc_auc_std": 0.004207633941773953,
+      "pr_auc_mean": 0.9754471322664979,
+      "pr_auc_std": 0.010711918915236452,
+      "fit_seconds_per_fold": 0.44560537333309186,
+      "pr_auc_folds": [
+        0.98025,
+        0.95415,
+        0.97426,
+        0.97498,
+        0.98949,
+        0.9723,
+        0.98417,
+        0.9893,
+        0.96152,
+        0.95906,
+        0.98069,
+        0.96495,
+        0.97818,
+        0.98609,
+        0.9823
+      ]
+    }
+  },
+  "paired_fold_comparisons": [
+    {
+      "a": "XGBoost",
+      "b": "Random Forest",
+      "mean_pr_auc_gain": -0.0031853333333333365,
+      "folds_a_better": 3,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Random Forest",
+      "b": "Autoencoder",
+      "mean_pr_auc_gain": 0.07190133333333333,
+      "folds_a_better": 15,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "Autoencoder",
+      "b": "Isolation Forest",
+      "mean_pr_auc_gain": 0.19331133333333334,
+      "folds_a_better": 15,
+      "folds_tied": 0,
+      "n_folds": 15
+    },
+    {
+      "a": "IQR (robust z-score)",
+      "b": "Z-score",
+      "mean_pr_auc_gain": 0.06998733333333335,
+      "folds_a_better": 13,
+      "folds_tied": 0,
+      "n_folds": 15
+    }
+  ],
+  "best_unsupervised": "Autoencoder",
+  "design_check_unsupervised_inputs_pr_auc": {
+    "Z-score": {
+      "scale_free_28": 0.5082442203981629,
+      "all_35": 0.44301131624460616
+    },
+    "IQR (robust z-score)": {
+      "scale_free_28": 0.5782319807281017,
+      "all_35": 0.3518969514285712
+    },
+    "Isolation Forest": {
+      "scale_free_28": 0.7134198392060965,
+      "all_35": 0.519513409696978
+    }
+  },
+  "reference_length_only_pr_auc": 0.3615475668213153,
+  "reference_random_pr_auc": 0.2013801756587202
+}

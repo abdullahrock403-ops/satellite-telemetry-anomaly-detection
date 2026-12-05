@@ -1,0 +1,280 @@
+{
+  "random_forest_top_features": [
+    {
+      "feature": "max_abs_diff2",
+      "mean_abs_shap": 0.0565,
+      "share": 0.1353,
+      "group": "jumps"
+    },
+    {
+      "feature": "max_jump",
+      "mean_abs_shap": 0.041,
+      "share": 0.0981,
+      "group": "jumps"
+    },
+    {
+      "feature": "spectral_centroid",
+      "mean_abs_shap": 0.0404,
+      "share": 0.0966,
+      "group": "frequency"
+    },
+    {
+      "feature": "n_jumps_25pct",
+      "mean_abs_shap": 0.0244,
+      "share": 0.0585,
+      "group": "jumps"
+    },
+    {
+      "feature": "n_peaks_smooth",
+      "mean_abs_shap": 0.0243,
+      "share": 0.0582,
+      "group": "peaks"
+    },
+    {
+      "feature": "n_peaks",
+      "mean_abs_shap": 0.0236,
+      "share": 0.0565,
+      "group": "peaks"
+    },
+    {
+      "feature": "max_interior_zero_run_frac",
+      "mean_abs_shap": 0.022,
+      "share": 0.0526,
+      "group": "zeros_flat"
+    },
+    {
+      "feature": "longest_flat_run_frac",
+      "mean_abs_shap": 0.0208,
+      "share": 0.0498,
+      "group": "zeros_flat"
+    },
+    {
+      "feature": "zero_frac",
+      "mean_abs_shap": 0.0193,
+      "share": 0.0463,
+      "group": "zeros_flat"
+    },
+    {
+      "feature": "n_interior_zero_runs",
+      "mean_abs_shap": 0.0138,
+      "share": 0.033,
+      "group": "zeros_flat"
+    }
+  ],
+  "group_share_random_forest": {
+    "jumps": 0.346,
+    "zeros_flat": 0.182,
+    "frequency": 0.14,
+    "stats_raw": 0.12,
+    "peaks": 0.115,
+    "shape": 0.082,
+    "channel amplitude": 0.015
+  },
+  "group_share_xgboost": {
+    "jumps": 0.3400000035762787,
+    "frequency": 0.17800000309944153,
+    "stats_raw": 0.13699999451637268,
+    "zeros_flat": 0.11900000274181366,
+    "shape": 0.11699999868869781,
+    "peaks": 0.07100000232458115,
+    "channel amplitude": 0.03799999877810478
+  },
+  "permutation_importance_rf_top10": {
+    "max_abs_diff2": 0.0106,
+    "max_jump": 0.0079,
+    "n_peaks_smooth": 0.0066,
+    "spectral_centroid": 0.0065,
+    "longest_flat_run_frac": 0.005,
+    "n_peaks": 0.0036,
+    "max_rate_per_s": 0.0029,
+    "zero_frac": 0.0026,
+    "n_jumps_25pct": 0.0022,
+    "max_interior_zero_run_frac": 0.002
+  },
+  "shap_vs_permutation_rank_spearman": 0.92,
+  "length_proxy_features_share_of_shap": 0.062,
+  "length_proxy_features": [
+    "roughness",
+    "direction_changes",
+    "mean_abs_diff",
+    "std_diff",
+    "n_jumps_10pct"
+  ],
+  "local_cases": [
+    {
+      "segment": 21,
+      "case": "CAUGHT",
+      "channel": "CADC0872",
+      "anomaly": 1.0,
+      "score": 1.0,
+      "top_shap": [
+        "max_abs_diff2",
+        "max_jump",
+        "n_peaks_smooth"
+      ]
+    },
+    {
+      "segment": 273,
+      "case": "CAUGHT",
+      "channel": "CADC0874",
+      "anomaly": 1.0,
+      "score": 1.0,
+      "top_shap": [
+        "max_abs_diff2",
+        "max_jump",
+        "n_peaks_smooth"
+      ]
+    },
+    {
+      "segment": 81,
+      "case": "MISSED",
+      "channel": "CADC0872",
+      "anomaly": 1.0,
+      "score": 0.232,
+      "top_shap": [
+        "longest_flat_run_frac",
+        "max_abs_diff2",
+        "zero_frac"
+      ]
+    },
+    {
+      "segment": 256,
+      "case": "MISSED",
+      "channel": "CADC0874",
+      "anomaly": 1.0,
+      "score": 0.206,
+      "top_shap": [
+        "max_abs_diff2",
+        "longest_flat_run_frac",
+        "max_jump"
+      ]
+    },
+    {
+      "segment": 927,
+      "case": "MISSED",
+      "channel": "CADC0892",
+      "anomaly": 1.0,
+      "score": 0.21,
+      "top_shap": [
+        "max_rate_per_s",
+        "max_jump",
+        "spectral_centroid"
+      ]
+    },
+    {
+      "segment": 1793,
+      "case": "MISSED",
+      "channel": "CADC0894",
+      "anomaly": 1.0,
+      "score": 0.032,
+      "top_shap": [
+        "n_peaks",
+        "max_jump",
+        "max_abs_diff2"
+      ]
+    },
+    {
+      "segment": 1412,
+      "case": "FALSE ALARM",
+      "channel": "CADC0873",
+      "anomaly": 0.0,
+      "score": 0.568,
+      "top_shap": [
+        "max_interior_zero_run_frac",
+        "max_abs_diff2",
+        "n_interior_zero_runs"
+      ]
+    },
+    {
+      "segment": 1756,
+      "case": "FALSE ALARM",
+      "channel": "CADC0894",
+      "anomaly": 0.0,
+      "score": 0.432,
+      "top_shap": [
+        "max_abs_diff2",
+        "max_jump",
+        "n_peaks_smooth"
+      ]
+    }
+  ],
+  "autoencoder_error_ratio_top10": {
+    "dominant_freq": 87.91000366210938,
+    "n_peaks_smooth": 73.56999969482422,
+    "range_vs_channel": 41.209999084472656,
+    "max_jump": 37.689998626708984,
+    "n_jumps_25pct": 31.68000030517578,
+    "xn_mean": 30.5,
+    "edge_level": 25.59000015258789,
+    "skew": 25.5,
+    "n_peaks": 25.399999618530273,
+    "std_vs_channel": 24.8799991607666
+  },
+  "cadc0892_autoencoder_misses": {
+    "861": {
+      "rf_p_anomaly": 0.614,
+      "ae_score": 0.309,
+      "ae_threshold": 0.911,
+      "rf_top_shap": {
+        "max_abs_diff2": 0.145,
+        "max_jump": 0.094,
+        "spectral_centroid": 0.078
+      },
+      "ae_top_errors": {
+        "kurtosis": 1.1399999856948853,
+        "peak_position": 1.1399999856948853,
+        "n_peaks_smooth": 1.0800000429153442
+      },
+      "max_jump": 0.371
+    },
+    "868": {
+      "rf_p_anomaly": 0.654,
+      "ae_score": 0.727,
+      "ae_threshold": 0.911,
+      "rf_top_shap": {
+        "max_jump": 0.1,
+        "max_abs_diff2": 0.096,
+        "spectral_centroid": 0.092
+      },
+      "ae_top_errors": {
+        "xn_std": 5.809999942779541,
+        "kurtosis": 2.0,
+        "n_jumps_10pct": 1.8200000524520874
+      },
+      "max_jump": 0.4
+    },
+    "870": {
+      "rf_p_anomaly": 0.794,
+      "ae_score": 0.595,
+      "ae_threshold": 0.911,
+      "rf_top_shap": {
+        "max_abs_diff2": 0.137,
+        "spectral_centroid": 0.084,
+        "max_jump": 0.073
+      },
+      "ae_top_errors": {
+        "peak_position": 5.619999885559082,
+        "skew": 1.690000057220459,
+        "direction_changes": 1.5700000524520874
+      },
+      "max_jump": 0.355
+    },
+    "927": {
+      "rf_p_anomaly": 0.21,
+      "ae_score": 0.861,
+      "ae_threshold": 0.911,
+      "rf_top_shap": {
+        "max_rate_per_s": 0.04,
+        "max_jump": 0.028,
+        "n_interior_zero_runs": 0.022
+      },
+      "ae_top_errors": {
+        "max_rate_per_s": 14.930000305175781,
+        "peak_position": 3.549999952316284,
+        "max_jump": 0.6700000166893005
+      },
+      "max_jump": 0.232
+    }
+  },
+  "normal_train_share_max_jump_ge_0.35": 0.013
+}

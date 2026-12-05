@@ -1,0 +1,161 @@
+{
+  "n_samples": 303493,
+  "n_segments": 2123,
+  "n_channels": 9,
+  "n_train": 1594,
+  "n_test": 529,
+  "anomaly_rate_train": 0.2013801756587202,
+  "anomaly_rate_test": 0.21361058601134217,
+  "anomaly_rate_overall": 0.20442769665567592,
+  "sampling_seconds": {
+    "5": 1330,
+    "1": 793
+  },
+  "segment_length": {
+    "min": 8.0,
+    "50%": 70.0,
+    "mean": 142.954780970325,
+    "max": 1040.0
+  },
+  "median_length_by_class": {
+    "normal": 54.0,
+    "anomaly": 184.5
+  },
+  "time_range": [
+    "2022-01-04 20:00:50+00:00",
+    "2022-06-02 15:10:42+00:00"
+  ],
+  "split_switches_along_time": 793,
+  "shortcut_check": {
+    "test_anomaly_rate (PR-AUC of random scores)": 0.21361058601134217,
+    "anomaly_rate_by_sampling": {
+      "1s": 0.3442622950819672,
+      "5s": 0.12105263157894737
+    },
+    "len_only_test_roc_auc": 0.7121979237576583,
+    "len_only_test_pr_auc": 0.441786656165106,
+    "duration_only_test_roc_auc": 0.6357003063308373,
+    "duration_only_test_pr_auc": 0.3453409247273584
+  },
+  "per_channel": [
+    {
+      "channel": "CADC0872",
+      "segments_total": 546,
+      "anomalies_total": 131,
+      "anomaly_rate": 0.24,
+      "segments_train": 414,
+      "anomalies_train": 99,
+      "segments_test": 132,
+      "anomalies_test": 32,
+      "test_share": 0.242
+    },
+    {
+      "channel": "CADC0873",
+      "segments_total": 593,
+      "anomalies_total": 105,
+      "anomaly_rate": 0.177,
+      "segments_train": 440,
+      "anomalies_train": 74,
+      "segments_test": 153,
+      "anomalies_test": 31,
+      "test_share": 0.258
+    },
+    {
+      "channel": "CADC0874",
+      "segments_total": 194,
+      "anomalies_total": 69,
+      "anomaly_rate": 0.356,
+      "segments_train": 142,
+      "anomalies_train": 46,
+      "segments_test": 52,
+      "anomalies_test": 23,
+      "test_share": 0.268
+    },
+    {
+      "channel": "CADC0884",
+      "segments_total": 158,
+      "anomalies_total": 0,
+      "anomaly_rate": 0.0,
+      "segments_train": 122,
+      "anomalies_train": 0,
+      "segments_test": 36,
+      "anomalies_test": 0,
+      "test_share": 0.228
+    },
+    {
+      "channel": "CADC0886",
+      "segments_total": 11,
+      "anomalies_total": 3,
+      "anomaly_rate": 0.273,
+      "segments_train": 7,
+      "anomalies_train": 2,
+      "segments_test": 4,
+      "anomalies_test": 1,
+      "test_share": 0.364
+    },
+    {
+      "channel": "CADC0888",
+      "segments_total": 252,
+      "anomalies_total": 60,
+      "anomaly_rate": 0.238,
+      "segments_train": 188,
+      "anomalies_train": 48,
+      "segments_test": 64,
+      "anomalies_test": 12,
+      "test_share": 0.254
+    },
+    {
+      "channel": "CADC0890",
+      "segments_total": 14,
+      "anomalies_total": 11,
+      "anomaly_rate": 0.786,
+      "segments_train": 12,
+      "anomalies_train": 9,
+      "segments_test": 2,
+      "anomalies_test": 2,
+      "test_share": 0.143
+    },
+    {
+      "channel": "CADC0892",
+      "segments_total": 211,
+      "anomalies_total": 34,
+      "anomaly_rate": 0.161,
+      "segments_train": 158,
+      "anomalies_train": 27,
+      "segments_test": 53,
+      "anomalies_test": 7,
+      "test_share": 0.251
+    },
+    {
+      "channel": "CADC0894",
+      "segments_total": 144,
+      "anomalies_total": 21,
+      "anomaly_rate": 0.146,
+      "segments_train": 111,
+      "anomalies_train": 16,
+      "segments_test": 33,
+      "anomalies_test": 5,
+      "test_share": 0.229
+    }
+  ],
+  "example_segments": {
+    "CADC0872_normal": 2048,
+    "CADC0872_anomaly": 90,
+    "CADC0873_normal": 1306,
+    "CADC0873_anomaly": 1014,
+    "CADC0874_normal": 747,
+    "CADC0874_anomaly": 297,
+    "CADC0884_normal": 396,
+    "CADC0884_anomaly": null,
+    "CADC0886_normal": 812,
+    "CADC0886_anomaly": 819,
+    "CADC0888_normal": 1526,
+    "CADC0888_anomaly": 1528,
+    "CADC0890_normal": 1722,
+    "CADC0890_anomaly": 1724,
+    "CADC0892_normal": 828,
+    "CADC0892_anomaly": 966,
+    "CADC0894_normal": 1150,
+    "CADC0894_anomaly": 1742
+  }
+}
