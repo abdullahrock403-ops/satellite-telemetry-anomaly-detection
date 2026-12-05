@@ -25,6 +25,7 @@ energy, oil & gas and aviation, and **time-series anomaly detection** in general
 - With an operating threshold chosen on the training data, the Random Forest **catches 109 of the 113 test anomalies with 2 false alarms out of 416 normal segments**.
 - The gain comes from the **features**, not from a different algorithm. Reproducing the paper's Isolation Forest on its 18 provided features gives AUC-PR 0.348 (published: 0.347). The same algorithm on this project's features reaches 0.739.
 - The models detect **signal shape, not a dataset shortcut**. Segment length alone reaches AUC-PR 0.44 on the test split. A Random Forest with every length-related feature removed still reaches 0.991.
+- The result **survives a "train on the past, test on the future" split**. Random Forest ROC-AUC is 0.998 on the official split and 0.992 on the chronological one ([details](#robustness-train-on-the-past-test-on-the-future)).
 
 <sup>1</sup> Ruszczak et al., *The OPS-SAT benchmark for detecting anomalies in satellite telemetry*, [arXiv:2407.04730](https://arxiv.org/abs/2407.04730), Table 3 (same test split).
 
@@ -42,7 +43,7 @@ Normal segments are smooth arcs. The anomalies are mainly **drop-outs to zero**,
 
 Two findings from the exploration shaped everything after it ([notebook 01](notebooks/01_data_exploration.ipynb)):
 - **A length shortcut.** Anomalous segments are much longer (median 184 vs 54 points). Length alone gives ROC-AUC 0.71 on the test split. This is an artifact of how segments were cut, not satellite behaviour, so every model is checked against it.
-- **The split is not chronological.** Train and test segments alternate in time, so results are somewhat optimistic compared with live operations. This is recorded as a limitation.
+- **The split is not chronological.** Train and test segments alternate in time, which is easier than live operations. A chronological split was therefore added as a robustness check (see below).
 
 ## Approach
 
@@ -120,6 +121,34 @@ anomalies each, too few to judge on their own.
 - **Every test error was inspected** ([figure](reports/figures/15_shap_local_cases.png)). The misses are very small kinks in smooth arcs. One false alarm is an almost flat segment: rescaling it to 0–1 inflates tiny sensor steps into apparent jumps. This is a concrete limitation and a clear next improvement.
 - **A hypothesis that the data rejected:** I expected the autoencoder to miss CADC0892 anomalies because of their amplitude. In fact they contain clear jumps. The autoencoder's *mean* error over 28 features dilutes one or two strong signals, while the supervised model learns which features matter.
 
+## Robustness: train on the past, test on the future ([notebook 06](notebooks/06_chronological_split.ipynb))
+
+In operations a detector is trained on the past and run on the future. To check that, each
+channel's segments were sorted by time: the earliest 75% trained the models and the latest 25%
+tested them. Everything else stayed the same (pipelines, hyperparameters, threshold rules set on
+training data only), and nothing was changed after seeing the results.
+
+The future turned out to contain **twice as many anomalies** (33% vs 16%): a real distribution
+shift. AUC-PR therefore isn't comparable between the splits (random guessing scores 0.21 vs 0.33),
+but ROC-AUC is.
+
+| Model | ROC-AUC official → chronological | AUC-PR official → chronological | Future test: false alarms / 351, missed / 176 |
+|---|---|---|---|
+| Random Forest | 0.998 → **0.992** | 0.994 → 0.988 | 7, 9 |
+| XGBoost | 0.996 → **0.988** | 0.993 → 0.985 | 4, 12 |
+| Autoencoder | 0.984 → **0.950** | 0.950 → 0.930 | 24, 25 |
+| Isolation Forest | 0.911 → **0.896** | 0.739 → 0.775 | 51, 48 |
+| IQR (robust z-score) | 0.842 → **0.827** | 0.653 → 0.704 | 31, 85 |
+| Z-score | 0.809 → **0.777** | 0.546 → 0.552 | 84, 58 |
+
+![Chronological split](reports/figures/17_chronological_split.png)
+
+- **The supervised models hold up.** The Random Forest catches 167 of 176 future anomalies with 7 false alarms.
+- **The autoencoder drifts the most.** Its 95%-recall threshold, set on past data, reaches only 89% recall on the future. Thresholds must be re-checked after deployment.
+- **The length shortcut fades over time.** Length alone falls to ROC-AUC 0.59, while the models stay high.
+- **A weak spot:** on CADC0894 the Random Forest catches only 3 of 8 future anomalies.
+- **Caveat:** the feature design (step 2) used CV on the official train split, which contains 74% of this chronological test set. Those were coarse decisions, but this is not a perfectly untouched hold-out.
+
 ## Dashboard
 
 [Live on Streamlit Cloud](https://satellite-telemetry-anomaly-detection-gpwff7g4zvgir9jtaacwbr.streamlit.app/) · locally: `streamlit run app/streamlit_app.py`
@@ -141,30 +170,31 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 python -m src.pipeline              # download + verify data, then every step (~15 min on CPU)
 streamlit run app/streamlit_app.py  # dashboard
-pytest                              # 31 tests
+pytest                              # 32 tests
 ```
 
 The data is downloaded from Zenodo and verified against md5 checksums. Every random step is
-seeded, so the pipeline reproduces the numbers above exactly. Tested with Python 3.12 on Windows (CPU).
+seeded, so the pipeline reproduces the numbers above exactly. This was verified by running it
+from a fresh clone and comparing every value in `reports/*.json`. Tested with Python 3.12 on Windows (CPU).
 Each notebook starts with a setup cell for Google Colab (clone + download); Colab itself has not been tested.
 
 ```
 src/        data loading, features, models, training, evaluation, explainability, pipeline
-notebooks/  01 exploration · 02 features · 03 models · 04 evaluation · 05 explainability
+notebooks/  01 exploration · 02 features · 03 models · 04 evaluation · 05 explainability · 06 chronological split
 reports/    all metrics as JSON + figures/
 app/        Streamlit dashboard + frozen data
 tests/      features, models, thresholds, explainability, dashboard
 ```
 
 ## Limitations
-- **Not chronological.** The official split interleaves train and test segments in time; live operation would be harder.
+- **Interleaved official split.** The headline numbers use the official split, which interleaves train and test in time. On a chronological split the supervised models stay strong, but the autoencoder and the thresholds drift (see Robustness).
 - **Small scope.** Nine channels from one satellite. Several channels have very few anomalies.
 - **Test scores are higher than CV scores** (e.g. Random Forest 0.994 vs 0.979). No choice was made on the test set, so this is sampling noise on 529 segments. The CV estimate is the more conservative number.
 - **Near-flat or very short segments** can cause false alarms (see Explainability).
 - **Segment-level labels.** The benchmark labels whole segments, so this project does not locate the exact anomalous sample.
 
 ## Future work
-- Chronological split and per-channel thresholds, to match live operations.
+- Per-channel thresholds and periodic threshold re-calibration, since thresholds drift over time (chronological check).
 - Ignore shape features when a segment's absolute range is tiny (fixes the near-flat false alarm).
 - Score the autoencoder by its top-k per-feature errors instead of the mean. Evaluating this needs a new held-out set, because the test set has already been used.
 - A sequence model (1-D CNN or LSTM autoencoder) on the raw signal, to localise anomalies inside a segment.

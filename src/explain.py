@@ -121,6 +121,7 @@ def plot_global(imp_rf, imp_xgb, top=15):
 
 
 def plot_beeswarm(sv, Xt):
+    np.random.seed(SEED)              # shap jitters the dots randomly; fixed for identical images
     plt.figure()
     shap.summary_plot(sv.values, Xt, max_display=15, show=False, plot_size=(8, 6))
     fig = plt.gcf()
