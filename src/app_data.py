@@ -43,7 +43,8 @@ def build():
         APP_DATA / "shap_random_forest.parquet", index=False)
 
     # 4) metrics + published baselines
-    for name in ["test_metrics.json", "model_cv.json", "explainability.json"]:
+    for name in ["test_metrics.json", "model_cv.json", "explainability.json",
+                 "chronological_split.json"]:
         shutil.copy(REPORTS / name, APP_DATA / name)
     paper.table().to_json(APP_DATA / "paper_baselines.json", orient="records", indent=1)
     with open(APP_DATA / "SOURCE.txt", "w") as f:

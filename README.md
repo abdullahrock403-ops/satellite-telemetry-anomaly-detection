@@ -153,9 +153,17 @@ but ROC-AUC is.
 
 [Live on Streamlit Cloud](https://satellite-telemetry-anomaly-detection-gpwff7g4zvgir9jtaacwbr.streamlit.app/) · locally: `streamlit run app/streamlit_app.py`
 
-- **Channel monitor:** the signal of a channel, each test segment coloured as caught / missed / false alarm / normal.
-- **Segment inspector:** a segment's signal, every model's verdict, and the SHAP reasons.
-- **Model comparison:** metrics, the 30 published baselines, and an interactive false-alarm / missed-anomaly curve.
+A dark "mission control" dashboard. The control panel (detector, threshold rule or a custom
+threshold, channel) applies to every page:
+- **Mission control:** headline counts, a status light for each of the 9 channels (missed fault /
+  false alarm only / all clear), and an alarm log of every alarm on the test split.
+- **Telemetry monitor:** the signal of a channel. Each test segment is coloured as caught /
+  missed / false alarm / normal, and labelled faults are shaded.
+- **Segment inspector:** a segment's signal, every detector's verdict at its threshold, and the
+  SHAP reasons.
+- **Detector arena:** metrics, the 30 published baselines, and an interactive false-alarm /
+  missed-anomaly curve.
+- **Robustness:** official vs chronological split (train on the past, test on the future).
 
 The app reads frozen results from `app/data/` (built by `python -m src.app_data`). It never
 retrains, so its numbers are identical to this README, and a test checks that.
